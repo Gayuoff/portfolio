@@ -328,7 +328,7 @@ main { position: relative; }
 /* ============ Skills ============ */
 .skills { margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
 .skills > div { grid-column: span 2; }
-.skills > div:nth-child(n+4) { grid-column: span 3; }
+/* six groups: three per row */
 .skills > div {
   padding: 24px 26px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
   transition: border-color .25s, box-shadow .25s;

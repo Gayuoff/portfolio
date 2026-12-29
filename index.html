@@ -59,7 +59,7 @@
     <div class="hero-text">
       <p class="status enter" style="--d:0"><span class="dot" aria-hidden="true"></span>Open to AI engineering roles on product teams</p>
       <h1 class="enter" style="--d:1">I build AI agents for the work people <span class="accent">still do by hand.</span></h1>
-      <p class="lede enter" style="--d:2">I'm S R Gayathri, a GenAI engineer at Cognizant in Chennai. I'm part of a team automating the slow, manual document work behind clinical trials with multi-agent systems, for a Fortune 500 biopharma client. One of them is in production across about 120 languages.</p>
+      <p class="lede enter" style="--d:2">I'm S R Gayathri, a GenAI engineer at Cognizant in Chennai. I'm part of a team automating the slow, manual document work behind clinical trials with multi-agent systems, for a Fortune 500 biopharma client. One of them is in production across about 120 languages. Much of my work goes into making them reliable: guardrails, checks against hallucinated output, and a person in the loop when an agent isn't sure.</p>
       <div class="cta enter" style="--d:3">
         <a class="btn" href="#work">See my work <span class="arrow" aria-hidden="true">↓</span></a>
         <button class="btn btn-line" type="button" data-quick>60-second summary</button>
@@ -108,21 +108,21 @@
           <span class="when">Jul – Dec 2025</span>
           <div>
             <h3>Agentic AI platform proof of concept</h3>
-            <p>Converted four clinical study-build agents into Langflow workflows with Langfuse tracing, and ran them in live client demos. The proof of concept grew into the two systems below.</p>
+            <p>Rebuilt four clinical study-build agents from n8n and LangChain in Langflow, with AWS Bedrock, Neo4j and Langfuse tracing, and ran them in live client demos. The proof of concept grew into the two systems below.</p>
           </div>
         </li>
         <li>
           <span class="when">Jan – Apr 2026</span>
           <div>
             <h3>eCOA questionnaire automation <span class="pill pill-live">In production</span></h3>
-            <p>Backend developer. My focus was the quality-check agent.</p>
+            <p>Backend developer: FastAPI endpoints, Oracle DB integration and the quality-check agent.</p>
           </div>
         </li>
         <li>
           <span class="when">May 2026 – now</span>
           <div>
             <h3>EDC study build automation <span class="pill">In progress</span></h3>
-            <p>Knowledge graph ingestion, library tools and deployment into the client environment.</p>
+            <p>Knowledge graph pipeline, library graph and MCP tools, reliability checks and deployment into the client environment.</p>
           </div>
         </li>
       </ol>
@@ -134,7 +134,7 @@
           <p class="system-intro">Patient questionnaires must exist in every language a trial runs in. Language vendors translate them; this system takes their PDFs and places the content into the digital forms patients fill in.</p>
           <ol class="pipe">
             <li><button type="button" data-detail="A language vendor sends the translated questionnaire as a PDF. The translating happens before this system: it never translates anything itself.">Translated PDF</button></li>
-            <li><button type="button" data-detail="Agents built with LangGraph and FastAPI place each piece of translated text into the right field of the digital form.">Agents place content</button></li>
+            <li class="half"><button type="button" data-detail="Agents built with LangGraph and FastAPI place each piece of translated text into the right field of the digital form. I built FastAPI endpoints with Pydantic validation, retries, error handling and unit tests, and integrated Oracle DB.">Agents place content</button></li>
             <li class="mine"><button type="button" data-detail="My focus. The QC review agent checks the assembled form against the source PDF, using both LLM checks and plain rules. It fixes clear mismatches and sends unclear cases to a human reviewer instead of guessing." aria-pressed="true">Quality check</button></li>
             <li><button type="button" data-detail="A reviewer decides the cases the agent was not sure about. Knowing when to stop and ask a person is part of the design, not a fallback.">Human review</button></li>
             <li><button type="button" data-detail="The finished form goes into the eCOA module of Medidata Rave, ready for the trial.">eCOA module</button></li>
@@ -143,20 +143,20 @@
           <dl class="facts">
             <div><dt>Scale</dt><dd>5 agents · ~120 languages</dd></div>
             <div><dt>Result</dt><dd>~95% field placement accuracy · 15 days faster</dd></div>
-            <div><dt>Stack</dt><dd>Python · LangGraph · FastAPI · AWS Bedrock (Claude)</dd></div>
+            <div><dt>Stack</dt><dd>Python · LangGraph · FastAPI · Pydantic · AWS Bedrock (Claude) · Oracle DB</dd></div>
           </dl>
         </article>
 
         <article class="system reveal" data-system>
           <p class="system-tag">Clinical study build · EDC</p>
           <h3>Study plans into a working data-capture build</h3>
-          <p class="system-intro">Before a trial starts, its plan has to be built into an electronic data capture system: forms, fields, and the rules that check every value. This system automates much of that build.</p>
+          <p class="system-intro">Before a trial starts, its plan has to be built into an electronic data capture system: forms, fields, and the rules that check every value. Done by hand, it takes at least two months. This system turns the protocol PDF into a configured Medidata Rave study.</p>
           <ol class="pipe">
-            <li><button type="button" data-detail="The new study's documents come in, along with material from past studies.">Study material</button></li>
-            <li class="mine"><button type="button" data-detail="My part. I developed the Neo4j data ingestion agent, which turns past study material into nodes and relationships in a knowledge graph, so the agents can reuse what earlier studies already worked out." aria-pressed="true">Knowledge graph</button></li>
-            <li class="mine"><button type="button" data-detail="My part. Library-management tools that let the agents look up and manage reusable study libraries. The system's tools are served over the Model Context Protocol (MCP).">Library tools</button></li>
-            <li class="half"><button type="button" data-detail="Agents draft the study build, including the edit check specification: the rules that catch wrong or missing data. I contributed to the Edit Check Spec agent.">Agents draft build</button></li>
-            <li class="mine"><button type="button" data-detail="My part. Porting the code, deploying it on AWS Bedrock AgentCore and keeping it in sync with the client environment, so the build can be loaded into Medidata Rave.">Deploy and sync</button></li>
+            <li><button type="button" data-detail="The new study's protocol PDF and Excel specifications come in, along with material from past studies.">Study material</button></li>
+            <li class="mine"><button type="button" data-detail="My part. I co-developed the Neo4j pipeline that turns study protocols and Excel specifications into linked forms, fields and validation rules for the other agents to query. I built its schema validation, deduplication, incremental ingestion, caching and error handling, fixed large-file ingestion failures, and added guardrails against prompt injection in uploaded files." aria-pressed="true">Knowledge graph</button></li>
+            <li class="mine"><button type="button" data-detail="My part. I co-designed the library graph, with nodes and relationships for each document type and version tracking on its data nodes, and built the library-management tools the agents use to look up and manage it. The system's tools are served over the Model Context Protocol (MCP).">Library graph and tools</button></li>
+            <li class="half"><button type="button" data-detail="Agents draft the study build, including the edit check specification: the rules that catch wrong or missing data. I contributed to the Edit Check Spec agent. Across the system I added checks that reduce hallucinated output, and replaced LLM calls that weren't needed with plain code.">Agents draft build</button></li>
+            <li class="mine"><button type="button" data-detail="My part. Adapting the LLM, AWS and database integrations to the client's environment and managing deployment there on AWS Bedrock AgentCore, including fixing AgentCore API timeouts, so the build can be loaded into Medidata Rave.">Deploy and sync</button></li>
           </ol>
           <p class="detail" aria-live="polite"></p>
           <dl class="facts">
@@ -274,7 +274,8 @@
         <h2>What I work with.</h2>
       </header>
       <dl class="skills reveal">
-        <div><dt>Agents and LLMs</dt><dd><ul class="chips"><li>LangGraph</li><li>LangChain</li><li>Langflow</li><li>Multi-agent systems</li><li>Model Context Protocol (MCP)</li><li>RAG</li><li>Knowledge graphs</li><li>Prompt engineering</li><li>LLM evaluation</li><li>LLM APIs: Claude, GPT, DeepSeek, Gemini</li></ul></dd></div>
+        <div><dt>Agents and LLMs</dt><dd><ul class="chips"><li>LangGraph</li><li>LangChain</li><li>Langflow</li><li>Multi-agent systems</li><li>Model Context Protocol (MCP)</li><li>Agent orchestration</li><li>Tool calling</li><li>RAG</li><li>Knowledge graphs</li><li>Prompt engineering</li><li>LLM evaluation</li><li>LLM APIs: Claude, GPT, DeepSeek, Gemini</li></ul></dd></div>
+        <div><dt>Reliability</dt><dd><ul class="chips"><li>Guardrails</li><li>Human-in-the-loop</li><li>Hallucination checks</li><li>Prompt injection prevention</li><li>Structured outputs</li></ul></dd></div>
         <div><dt>Backend</dt><dd><ul class="chips"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>REST APIs</li><li>pytest</li><li>Git and GitHub</li></ul></dd></div>
         <div><dt>Cloud and data</dt><dd><ul class="chips"><li>AWS Bedrock (Claude)</li><li>Bedrock AgentCore</li><li>AWS Textract</li><li>Azure Document Intelligence</li><li>Langfuse</li><li>Neo4j</li><li>OpenSearch</li><li>Oracle</li><li>SQL</li></ul></dd></div>
         <div><dt>AI coding assistants</dt><dd><ul class="chips"><li>Claude</li><li>Kiro</li><li>ChatGPT</li></ul></dd></div>
@@ -373,9 +374,9 @@
     <p>Builds multi-agent GenAI systems with LangGraph, MCP, FastAPI and AWS Bedrock for a Fortune 500 biopharma client. One system is in production across ~120 languages; another cuts manual study-build effort by ~90%. Team recipient of Cognizant's AI Impact Award 2026. Claude Certified Developer – Professional and Claude Certified Architect – Foundations (Anthropic). Department gold medalist, B.E. ECE.</p>
     <h3>Experience · GenAI Engineer, Cognizant · Jul 2025 – now</h3>
     <ul>
-      <li><b>EDC study build automation</b> (May 2026 – now): Neo4j data ingestion agent, library-management tools, knowledge-graph pipeline, Edit Check Spec agent, deployment on Bedrock AgentCore. 5 agents, 10 MCP servers.</li>
-      <li><b>eCOA questionnaire automation</b> (Jan – Apr 2026, in production): backend developer, focused on the QC review agent. ~95% field placement accuracy, turnaround 15 days faster.</li>
-      <li><b>Agentic AI platform POC</b> (Jul – Dec 2025): converted 4 study-build agents into Langflow workflows with Langfuse tracing; ran live client demos.</li>
+      <li><b>EDC study build automation</b> (May 2026 – now): co-developed the Neo4j knowledge-graph pipeline and library graph; built the MCP library tools, ingestion validation and prompt-injection guardrails; contributed to the Edit Check Spec agent; managed deployment on Bedrock AgentCore in the client environment. 5 agents, 10 MCP servers; ~90% less manual effort.</li>
+      <li><b>eCOA questionnaire automation</b> (Jan – Apr 2026, in production): backend developer: FastAPI endpoints, Oracle DB integration and the QC review agent. ~95% field placement accuracy, turnaround 15 days faster.</li>
+      <li><b>Agentic AI platform POC</b> (Jul – Dec 2025): rebuilt 4 study-build agents from n8n and LangChain in Langflow, with Bedrock, Neo4j and Langfuse; ran live client demos.</li>
     </ul>
     <h3>Projects</h3>
     <ul>
@@ -385,7 +386,7 @@
       <li><b>Voice of Care</b>: offline voice assistant on Raspberry Pi (Whisper, Llama 3.2, Piper); led the voice pipeline and interface; Wiley book chapter.</li>
     </ul>
     <h3>Skills</h3>
-    <p>Python · LangGraph · LangChain · MCP · RAG · FastAPI · Pydantic · pytest · AWS Bedrock · AgentCore · Neo4j · OpenSearch · Langfuse</p>
+    <p>Python · LangGraph · LangChain · MCP · RAG · Guardrails · Human-in-the-loop · FastAPI · Pydantic · pytest · AWS Bedrock · AgentCore · Neo4j · OpenSearch · Langfuse</p>
     <div class="cta">
       <a class="btn" href="S_R_Gayathri_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
       <a class="btn btn-line" href="mailto:gayathrisr05@gmail.com">Email</a>
